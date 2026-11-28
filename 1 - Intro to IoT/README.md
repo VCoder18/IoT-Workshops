@@ -95,7 +95,7 @@ Taking back the previous Web Dashboard Lab code, improve it by adding:
 
 - Auto-refresh the Dashboard every **3s**
 - Add some **Inline CSS**
-- **BONUS:** Add the DHT22 Range Alerts system, displaying the state of each LED based on the intervals above
+- **BONUS:** Implement the DHT22 Range Alerts system by displaying the state of each LED based on the intervals above, when listening to the route ```/advanced```.
 
 ---
 
