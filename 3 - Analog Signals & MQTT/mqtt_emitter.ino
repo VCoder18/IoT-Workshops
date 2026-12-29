@@ -9,7 +9,7 @@ const char* SSID = "Bytecraft"; // must match the WiFi network of the receiver
 const char* password = "breadboard";
 
 const char* mqttServer = "broker.hivemq.com";
-const char* topic = "home/b_saidani/ledrgb";
+const char* topic = "home/EMAIL_NAME/ledrgb";
 
 WiFiClient esp32Client;
 PubSubClient client(esp32Client);
@@ -26,7 +26,7 @@ void setup() {
 
   client.setServer(mqttServer, 1883);
   while (!client.connected()) {
-    client.connect("emitter_esp32_b_saidani");
+    client.connect("emitter_esp32_EMAIL_NAME");
     Serial.println("Waiting MQTT");
     delay(1000);
   }
@@ -34,7 +34,7 @@ void setup() {
 }
 
 void loop() {
-  if (!client.connected()) client.connect("emitter_esp32_b_saidani"); // reconnect if the broker drops the connection
+  if (!client.connected()) client.connect("emitter_esp32_EMAIL_NAME"); // reconnect if the broker drops the connection
   client.loop();
   int pot1 = analogRead(POT1); // read the three potentiometers (0 to 4095)
   int pot2 = analogRead(POT2);

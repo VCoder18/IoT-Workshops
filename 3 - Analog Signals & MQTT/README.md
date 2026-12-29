@@ -59,7 +59,6 @@ The emitter board reads three potentiometers on GPIO32, GPIO33 and GPIO34. Every
 
 The receiver board connects to WiFi and to the same broker, sets `onMessage` as the callback with `client.setCallback()` and then subscribes to the same topic with `client.subscribe()`. Whenever a message arrives, `onMessage()` copies the payload into a buffer, reads the three numbers with `sscanf()`, maps each value from 0 to 4095 into 0 to 255 and writes it to the RGB LED with `analogWrite()`. `client.loop()` in `loop()` keeps the connection alive and delivers incoming messages.
 
-**PS:** the topic and id has to be unique in the whole server that's why it is recommended ot use your ESTIN email name in both.
 
 **Schematic:**
 
@@ -67,10 +66,11 @@ The receiver board connects to WiFi and to the same broker, sets `onMessage` as 
 
 Notes:
 - Both boards need an internet connection to reach the same broker, but they do not need to be on the same WiFi network. The receiver uses `Mokxi` and the emitter uses `Bytecraft`; set the `SSID` and `password` in each sketch to a WiFi network that board can connect to.
-- Both sketches must use the same `topic`. The client IDs (`emitter_esp32_b_saidani` and `receiver_esp32_b_saidani`) must be unique because the broker disconnects a client if another client connects with the same ID.
+- The `topic` must be unique in the whole server or else you might be intruding someone's or the opposite, that's why it is advised you use your student email name (Bonus points if you add a more specific prefix like Bytecraft).
+- Both sketches must use the same `topic`. The client IDs (`emitter_esp32_EMAIL_NAME` and `receiver_esp32_EMAIL_NAME`) must be unique because the broker disconnects a client if another client connects with the same ID.
 - `client.setCallback(onMessage)` must be called before `client.subscribe(topic)` so the receiver handles messages as soon as they arrive.
 - Install the `PubSubClient` library by Nick O'Leary in the Arduino IDE before compiling the MQTT sketches.
-- The payload is plain text, for example `4095,0,0` for full red. The receiver converts the 0 to 4095 range from the potentiometers into the 0 to 255 PWM range of the RGB LED.
+- You should use MQTT instead of HTTP in IoT because its tiny headers and publish/subscribe connections dramatically reduce bandwidth, latency, and battery drain compared to HTTP's heavy text-based request-response cycle.
 
 ## Pin Reference
 

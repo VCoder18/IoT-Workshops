@@ -9,7 +9,7 @@ const char* SSID = "Mokxi";
 const char* password = "breadboard";
 
 const char* mqttServer = "broker.hivemq.com"; // public MQTT broker address
-const char* topic = "home/b_saidani/ledrgb"; // topic to subscribe to
+const char* topic = "home/EMAIL_NAME/ledrgb"; // topic to subscribe to
 
 WiFiClient esp32Client;
 PubSubClient client(esp32Client); // create the MQTT client
@@ -42,7 +42,7 @@ void setup() {
   client.setServer(mqttServer, 1883); // connect to the broker on port 1883
   client.setCallback(onMessage); // set the callback before subscribing
   while (!client.connected()) {
-    client.connect("receiver_esp32_b_saidani");
+    client.connect("receiver_esp32_EMAIL_NAME");
     Serial.println("Waiting MQTT");
     delay(1000);
   }
