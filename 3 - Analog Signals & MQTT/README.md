@@ -1,5 +1,7 @@
 # Workshop 3: Analog Signals & MQTT
 
+> **Note:** The simulator does not support receiving MQTT messages, so the MQTT lab will not work in the simulator. On real hardware it will work.
+
 ## Objectives
 
 - What is an analog signal ?
