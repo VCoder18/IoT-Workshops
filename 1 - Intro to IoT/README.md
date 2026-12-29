@@ -23,12 +23,6 @@ This sketch blinks the LED connected to GPIO2 of the ESP32. In `setup()`, GPIO2 
 **Schematic:**
 
 ![Lab 1 Circuit](./circuits/lab1.png)
-```
-ESP32 DevKit v1
-   GPIO2 ──[ 220Ω ]──►|── GND
-                          LED
-                            (anode → resistor, cathode → GND)
-```
 
 Notes:
 - GPIO2 is also the built-in LED on most ESP32 devkits, so the LED may blink even without external wiring. On Arduino it is the case for the D13 pin.
@@ -43,16 +37,6 @@ Reads temperature and humidity from a DHT22 sensor on GPIO4, prints the values t
 
 **Schematic:**
 ![Lab 2 Circuit](./circuits/lab2.png)
-
-```
-ESP32 DevKit v1                DHT22 module
-   3.3V ─────────────────────── VCC
-   GPIO4 ────────────────────── DATA  (+ 10 kΩ pull-up to 3.3V if bare sensor)
-   GND ──────────────────────── GND
-
-   GPIO2 ──[ 220Ω ]──►|── GND
-                          LED
-```
 
 Notes:
 - Some DHT22 sensor modules may have a 4th pin named NC which stands for Not-Connected which asks for it to be ignored

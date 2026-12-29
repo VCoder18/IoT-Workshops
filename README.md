@@ -6,6 +6,7 @@ A collection of hands-on IoT workshop materials organized by **Bytecraft ESTIN**
 
 - **Workshop 1: Intro to IoT** (`1 - Intro to IoT/`): ESP32 DevKit basics, blinking an LED, reading a DHT22 temperature & humidity sensor, triggering an alert LED, and serving sensor data over a WiFi web dashboard.
 - **Workshop 2: Digital Signals & Servos** (`2 - Digital Signals & Servos/`): push-button reading and pull-up resistors, contact bounce and software debouncing, turning a button into a toggle switch, servo control, and exercises.
+- **Workshop 3: Analog Signals & MQTT** (`3 - Analog Signals & MQTT/`): reading analog potentiometers, RGB LED color mixing with PWM, and controlling the RGB LED remotely over MQTT.
 - More workshops to follow.
 
 Each workshop folder contains its own `README.md` with objectives, labs, schematics, and exercises.
