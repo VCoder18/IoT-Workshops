@@ -16,13 +16,15 @@ Each workshop folder contains its own `README.md` with objectives, labs, schemat
 - **Mokxi simulator**: an online simulator used to build and test circuits and code without physical hardware. Great for getting started quickly.
 - **Arduino IDE**: for writing and flashing ESP32 sketches.
 
+> **Note:** The Mokxi simulator does not support receiving MQTT messages, so the MQTT lab in Workshop 3 will not work in the simulator. On real hardware it will work.
+
 ## A note on sensor readings (PS)
 
 When reading sensors, you may get `NaN` (Not a Number) values if you read too frequently. The DHT22 needs time between readings. To avoid this, make sure to add a **`delay(2500);`** at the **end of the `loop()` function** so the sensor has enough time to settle before the next read.
 
 ## Hands-on with real hardware
 
-While the Wokwi simulator is perfect for learning and prototyping, **some sessions will be practical laboratories using actual equipment** (real ESP32 boards, sensors, LEDs, breadboards, and wiring). These labs let you experience the physical side of IoT: wiring, debugging, and real-world sensor behavior.
+While the Mokxi simulator is perfect for learning and prototyping, **some sessions will be practical laboratories using actual equipment** (real ESP32 boards, sensors, LEDs, breadboards, and wiring). These labs let you experience the physical side of IoT: wiring, debugging, and real-world sensor behavior.
 
 ## Getting started
 
